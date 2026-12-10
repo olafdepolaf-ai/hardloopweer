@@ -90,7 +90,7 @@
                                     <div class="metric-label-row">
                                         <i data-lucide="droplets" class="metric-icon"></i>
                                         <span class="label" data-i18n="label_dew">Dauw</span>
-                                        <button class="metric-expand-btn" data-metric="temp" aria-label="Dauwpuntdetails">
+                                        <button class="metric-expand-btn" data-metric="temp" data-i18n-aria-label="metric_temp_details" aria-label="Temperatuurdetails">
                                             <i data-lucide="chevron-down"></i>
                                         </button>
                                     </div>
@@ -103,7 +103,7 @@
                                     <div class="metric-label-row">
                                         <i data-lucide="wind" class="metric-icon"></i>
                                         <span class="label" data-i18n="label_wind">Wind</span>
-                                        <button class="metric-expand-btn" data-metric="wind" aria-label="Winddetails">
+                                        <button class="metric-expand-btn" data-metric="wind" data-i18n-aria-label="metric_wind_details" aria-label="Winddetails">
                                             <i data-lucide="chevron-down"></i>
                                         </button>
                                     </div>
@@ -117,7 +117,7 @@
                                     <div class="metric-label-row">
                                         <i data-lucide="sun" class="metric-icon"></i>
                                         <span class="label">UV</span>
-                                        <button class="metric-expand-btn" data-metric="uv" aria-label="UV-details">
+                                        <button class="metric-expand-btn" data-metric="uv" data-i18n-aria-label="metric_uv_details" aria-label="UV-details">
                                             <i data-lucide="chevron-down"></i>
                                         </button>
                                     </div>
@@ -130,11 +130,11 @@
                                     <div class="metric-label-row">
                                         <i data-lucide="leaf" class="metric-icon"></i>
                                         <span class="label" data-i18n="label_air">Lucht</span>
-                                        <button id="aqi-expand-btn" class="metric-expand-btn hidden" data-metric="aqi" aria-label="Luchtkwaliteit details">
+                                        <button id="aqi-expand-btn" class="metric-expand-btn hidden" data-metric="aqi" data-i18n-aria-label="metric_air_details" aria-label="Luchtkwaliteitdetails">
                                             <i data-lucide="chevron-down"></i>
                                         </button>
                                     </div>
-                                    <button id="aqi-btn" class="aqi-metric-btn hidden" aria-label="Luchtkwaliteit">
+                                    <button id="aqi-btn" class="aqi-metric-btn hidden" data-i18n-aria-label="air_quality" aria-label="Luchtkwaliteit">
                                         <span class="aqi-dot-indicator"></span>
                                         <span id="aqi-level-text">--</span>
                                     </button>
@@ -194,22 +194,22 @@
                 <p id="weather-report-summary" class="weather-report-summary"></p>
                 <div id="weather-report-details" class="weather-report-details">
                     <p id="weather-report-text" class="weather-report-body"></p>
-                    <h4 class="weather-report-outlook-header">Vooruitzicht komende dagen</h4>
+                    <h4 class="weather-report-outlook-header" data-i18n="report_outlook">Vooruitzicht komende dagen</h4>
                     <p id="weather-shortterm" class="weather-report-outlook-item"></p>
                     <p id="weather-longterm" class="weather-report-outlook-item"></p>
-                    <button id="weather-report-toggle" class="weather-report-toggle">Lees minder</button>
+                    <button id="weather-report-toggle" class="weather-report-toggle" data-i18n="read_less">Lees minder</button>
                 </div>
-                <button id="weather-report-toggle-open" class="weather-report-toggle">Lees meer</button>
+                <button id="weather-report-toggle-open" class="weather-report-toggle" data-i18n="read_more">Lees meer</button>
             </section>
 
             <section id="dwd-report-card" class="card hidden">
                 <h3 class="weather-report-title" data-i18n="dwd_report_title">DWD Weerbericht</h3>
                 <div id="dwd-report-details" class="weather-report-details">
                     <div id="dwd-report-body" class="weather-report-body dwd-report-body"></div>
-                    <button id="dwd-report-toggle" class="weather-report-toggle">Lees minder</button>
+                    <button id="dwd-report-toggle" class="weather-report-toggle" data-i18n="read_less">Lees minder</button>
                 </div>
-                <button id="dwd-report-toggle-open" class="weather-report-toggle">Lees meer</button>
-                <p class="dwd-report-credit">Bron: <a href="https://www.dwd.de" target="_blank" rel="noopener">Deutscher Wetterdienst</a></p>
+                <button id="dwd-report-toggle-open" class="weather-report-toggle" data-i18n="read_more">Lees meer</button>
+                <p class="dwd-report-credit"><span data-i18n="source_label">Bron:</span> <a href="https://www.dwd.de" target="_blank" rel="noopener">Deutscher Wetterdienst</a></p>
             </section>
 
             <section id="running-recommendation" class="card">
@@ -224,12 +224,12 @@
                 <div class="card rainviewer-card">
                     <div id="rainviewer-map" class="rainviewer-map"></div>
                     <div class="rainviewer-controls">
-                        <button id="rainviewer-play" class="rainviewer-btn" aria-label="Animatie afspelen/pauzeren">
+                        <button id="rainviewer-play" class="rainviewer-btn" data-i18n-aria-label="radar_play_pause" aria-label="Animatie afspelen/pauzeren">
                             <i data-lucide="pause"></i>
                         </button>
                         <span id="rainviewer-time" class="rainviewer-time"></span>
                     </div>
-                    <p class="rainviewer-credit">Radar: <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a> · Kaart: <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a></p>
+                    <p class="rainviewer-credit">Radar: <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a> · <span data-i18n="map_label">Kaart:</span> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a></p>
                 </div>
             </section>
 
@@ -240,7 +240,7 @@
                         scrolling="no"
                         frameborder="0"
                         allowfullscreen
-                        title="Buienradar regenradar"></iframe>
+                        data-i18n-title="radar_title" title="Buienradar regenradar"></iframe>
                 </div>
                 <p class="buienradar-credit"><span data-i18n="radar_credit">Data:</span> <a href="https://www.buienradar.nl" target="_blank" rel="noopener">Buienradar.nl</a></p>
             </section>
@@ -280,17 +280,15 @@
                     <span data-i18n="footer_by">in Amsterdam by</span>
                 </span>
                 <a href="https://www.linkedin.com/in/olaflemmers/" target="_blank" rel="noopener" style="white-space:nowrap">Olaf Lemmers</a>
-                <span class="footer-dot">·</span>
-                <a href="https://buymeacoffee.com/olafdepolaf" target="_blank" rel="noopener" style="white-space:nowrap">☕ Buy me a coffee</a>
             </div>
         </footer>
         <div id="debug-panel" class="debug-panel"></div>
     </div>
     <div id="bg-overlay"></div>
-    <div id="aqi-overlay" class="aqi-overlay hidden" role="dialog" aria-modal="true" aria-label="Luchtkwaliteit details">
+    <div id="aqi-overlay" class="aqi-overlay hidden" role="dialog" aria-modal="true" data-i18n-aria-label="metric_air_details" aria-label="Luchtkwaliteitdetails">
         <div id="aqi-overlay-backdrop" class="aqi-overlay-backdrop"></div>
         <div class="aqi-overlay-panel">
-            <button id="aqi-overlay-close" class="aqi-overlay-close" aria-label="Sluiten">
+            <button id="aqi-overlay-close" class="aqi-overlay-close" data-i18n-aria-label="close" aria-label="Sluiten">
                 <i data-lucide="x"></i>
             </button>
             <div id="aqi-overlay-body" class="aqi-overlay-body"></div>

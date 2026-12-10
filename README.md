@@ -1,5 +1,9 @@
 # Hardloopweer
 
+[English](#english) · [Nederlands](#nederlands)
+
+## English
+
 A simple web app for runners who want to quickly check whether the weather is good for a run.
 
 ## What does it do?
@@ -32,8 +36,16 @@ Plain HTML/CSS/JS — no build tool, no framework.
 
 ## Live
 
-[hardloopweer.olaflemmers.nl](https://hardloopweer.olaflemmers.nl)
+[Open the app in English](https://hardloopweer.olaflemmers.nl/?lang=en) · [Open in Dutch](https://hardloopweer.olaflemmers.nl/?lang=nl)
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Nederlands
+
+Hardloopweer laat in één oogopslag zien of het prettig weer is om te gaan hardlopen. Je ziet onder meer temperatuur, gevoelstemperatuur, wind, dauwpunt, luchtkwaliteit, UV en regen, met kledingadvies en actuele waarschuwingen waar beschikbaar.
+
+[Open de app in het Nederlands](https://hardloopweer.olaflemmers.nl/?lang=nl) · [Bekijk de Engelse versie](https://hardloopweer.olaflemmers.nl/?lang=en)
+
+De app is gebouwd met HTML, CSS en JavaScript. Weergegevens komen onder meer van Open-Meteo; voor Nederlandse locaties worden aanvullende bronnen zoals RIVM en Buienradar gebruikt. De code valt onder de [MIT-licentie](LICENSE).

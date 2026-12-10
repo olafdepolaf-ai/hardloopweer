@@ -56,11 +56,14 @@ function applyTranslations() {
     document.querySelectorAll('[data-i18n-title]').forEach(el => {
         el.title = t(el.dataset.i18nTitle);
     });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
+    });
     const langSelect = document.getElementById('lang-select');
     if (langSelect) langSelect.value = state.lang;
 }
 
-const DEBUG = true;
+const DEBUG = new URLSearchParams(window.location.search).get('debug') === '1';
 
 const CONFIG = {
     API_URL: 'https://api.open-meteo.com/v1/forecast',
@@ -1693,15 +1696,21 @@ async function fetchWeatherReport() {
             if (longtermEl && f.longterm) longtermEl.textContent = longRange + f.longterm;
         };
 
-        // Show Dutch immediately, then replace with translation if needed
-        renderTexts({ title: rawTitle, summary: rawSummary, body: rawBody, shortterm: rawShort, longterm: rawLong });
-        document.getElementById('weather-report-toggle-open')?.classList.remove('hidden');
-        card.classList.remove('hidden');
-
-        if (state.lang !== 'nl') {
-            translateReport({ title: rawTitle, summary: rawSummary, body: rawBody, shortterm: rawShort, longterm: rawLong }, state.lang)
-                .then(renderTexts)
-                .catch(() => {});
+        const rawFields = { title: rawTitle, summary: rawSummary, body: rawBody, shortterm: rawShort, longterm: rawLong };
+        if (state.lang === 'nl') {
+            renderTexts(rawFields);
+            document.getElementById('weather-report-toggle-open')?.classList.remove('hidden');
+            card.classList.remove('hidden');
+        } else {
+            try {
+                const translated = await translateReport(rawFields, state.lang);
+                if (!translated.body || translated.body === rawBody) return showFallback();
+                renderTexts(translated);
+                document.getElementById('weather-report-toggle-open')?.classList.remove('hidden');
+                card.classList.remove('hidden');
+            } catch (e) {
+                showFallback();
+            }
         }
     } catch (e) {
         console.warn('fetchWeatherReport mislukt:', e.message);
