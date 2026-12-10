@@ -1267,8 +1267,12 @@ function updateUI(data) {
     const weatherReportCard = document.getElementById('weather-report-card');
     if (weatherReportCard && !isInNetherlands()) weatherReportCard.classList.add('hidden');
 
-    const germanySection = document.getElementById('germany-section');
-    if (germanySection) germanySection.classList.toggle('hidden', !isInGermany());
+    const rainviewerSection = document.getElementById('rainviewer-section');
+    if (rainviewerSection) rainviewerSection.classList.toggle('hidden', isInNetherlands());
+    if (isInNetherlands() && _rvTimer) {
+        clearInterval(_rvTimer);
+        _rvTimer = null;
+    }
     // DWD report sits with the NL report (under the hero); fetchWeatherReportDE()
     // shows it when in Germany, so here we only hide it when leaving Germany.
     const dwdReportCard = document.getElementById('dwd-report-card');
@@ -1325,13 +1329,14 @@ function updateUI(data) {
     if (isInGermany()) {
         fetchAQI_DE();
         fetchWeatherReportDE();
-        updateRainViewerMap();
     } else {
         fetchAQI();
     }
     if (isInNetherlands()) {
         fetchBuienradarRain();
         fetchWeatherReport();
+    } else {
+        updateRainViewerMap();
     }
 }
 
@@ -2164,7 +2169,7 @@ function renderDebug() {
         `<b>Temp</b>: ${d.temp ?? '–'}°C | <b>Gevoel</b>: ${d.feelsLike ?? '–'}°C | <b>Wind</b>: ${d.wind ?? '–'} Bft`,
         `<b>Dauw</b>: ${d.dewPoint ?? '–'}°C | <b>WC</b>: ${d.weatherCode ?? '–'}`,
         `<b>Buienradar regen</b>: ${d.buienradarRain}`,
-        `<b>Country mode</b>: ${d.countryMode ?? '–'} | germany-section: ${document.getElementById('germany-section') ? 'aanwezig' : 'ONTBREEKT in DOM'}`
+        `<b>Country mode</b>: ${d.countryMode ?? '–'} | rainviewer-section: ${document.getElementById('rainviewer-section') ? 'aanwezig' : 'ONTBREEKT in DOM'}`
     ].join('<br>');
 }
 
@@ -2547,7 +2552,7 @@ function drawUVChart(canvas, labels, predicted, measured) {
 }
 
 // ============================================================
-// GERMANY MODE
+// INTERNATIONAL RADAR AND GERMAN WEATHER REPORT
 // ============================================================
 
 // ── Stap 3: RainViewer radar ─────────────────────────────
@@ -2566,6 +2571,8 @@ function updateRainViewerMap() {
     }
     const mapEl = document.getElementById('rainviewer-map');
     if (!mapEl) return;
+    const timeEl = document.getElementById('rainviewer-time');
+    if (timeEl) timeEl.textContent = t('radar_loading');
 
     // Wrap in rAF so the browser has re-laid out the (just un-hidden) section
     // before Leaflet measures the container.
@@ -2595,10 +2602,11 @@ function updateRainViewerMap() {
             .then(r => r.json())
             .then(data => {
                 const host = data.host;
-                const past = data.radar?.past || [];
-                const nowcast = data.radar?.nowcast || [];
-                _rvFrames = [...past, ...nowcast];
-                if (!_rvFrames.length) return;
+                _rvFrames = (data.radar?.past || []).slice(-6);
+                if (!_rvFrames.length) {
+                    if (timeEl) timeEl.textContent = t('radar_unavailable');
+                    return;
+                }
 
                 _rvLayers.forEach(l => _rvMap.removeLayer(l));
                 _rvLayers = _rvFrames.map(frame =>
@@ -2606,6 +2614,7 @@ function updateRainViewerMap() {
                         opacity: 0,
                         tileSize: 512,
                         zoomOffset: -1,
+                        maxNativeZoom: 8,
                         maxZoom: 18,
                         attribution: 'Weather data © RainViewer',
                     }).addTo(_rvMap)
@@ -2621,7 +2630,10 @@ function updateRainViewerMap() {
                     _rvShowFrame(_rvIdx);
                 }, 500);
             })
-            .catch(e => console.warn('RainViewer laden mislukt:', e));
+            .catch(e => {
+                console.warn('RainViewer laden mislukt:', e);
+                if (timeEl) timeEl.textContent = t('radar_unavailable');
+            });
     });
 }
 
@@ -2633,9 +2645,7 @@ function _rvShowFrame(idx) {
     if (timeEl) {
         const d = new Date(frame.time * 1000);
         const label = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        // RainViewer: past frames have time <= now, nowcast frames are in the future
-        const isNowcast = frame.time * 1000 > Date.now();
-        timeEl.textContent = isNowcast ? `Nowcast ${label}` : label;
+        timeEl.textContent = label;
     }
 }
 

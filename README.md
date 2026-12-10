@@ -15,7 +15,7 @@ At a glance you get:
 - Clothing recommendations tailored to the conditions
 - UV index with a day chart and real-time RIVM measurements (Netherlands)
 - Temperature and precipitation (15-minute resolution) for the next 48 hours
-- Rain radar via Buienradar (Netherlands only)
+- Rain radar via Buienradar in the Netherlands and RainViewer elsewhere (recent radar history, not a forecast)
 - Official weather warnings via MeteoAlarm (Europe) and NWS (US)
 - City search with autocomplete, or use your current location
 
@@ -31,6 +31,7 @@ Plain HTML/CSS/JS — no build tool, no framework.
 | Weather warnings Europe | [MeteoAlarm via MET.no](https://api.met.no) |
 | Weather warnings US | [NWS](https://www.weather.gov/documentation/services-web-api) |
 | Rain radar | [Buienradar](https://www.buienradar.nl) |
+| International rain radar | [RainViewer](https://www.rainviewer.com/api.html) |
 | Charts | [Chart.js](https://www.chartjs.org) |
 | Weather icons | [Meteocons](https://github.com/basmilius/weather-icons) |
 
@@ -44,7 +45,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Nederlands
 
-Hardloopweer laat in één oogopslag zien of het prettig weer is om te gaan hardlopen. Je ziet onder meer temperatuur, gevoelstemperatuur, wind, dauwpunt, luchtkwaliteit, UV en regen, met kledingadvies en actuele waarschuwingen waar beschikbaar.
+Hardloopweer laat in één oogopslag zien of het prettig weer is om te gaan hardlopen. Je ziet onder meer temperatuur, gevoelstemperatuur, wind, dauwpunt, luchtkwaliteit, UV en regen, met kledingadvies en actuele waarschuwingen waar beschikbaar. De kaart toont Buienradar in Nederland en recente RainViewer-radarbeelden elders. Die beelden tonen het verleden, geen neerslagvoorspelling.
 
 [Open de app in het Nederlands](https://hardloopweer.olaflemmers.nl/?lang=nl) · [Bekijk de Engelse versie](https://hardloopweer.olaflemmers.nl/?lang=en)
 

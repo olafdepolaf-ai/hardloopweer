@@ -1439,8 +1439,8 @@ i[data-lucide] {
     text-align: center;
 }
 
-/* ── Germany Mode ─────────────────────────────────────── */
-#germany-section {
+/* ── International rain radar ─────────────────────────── */
+#rainviewer-section {
     display: flex;
     flex-direction: column;
     gap: var(--gap, 12px);
