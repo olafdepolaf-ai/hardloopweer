@@ -1451,6 +1451,22 @@ i[data-lucide] {
     overflow: hidden;
 }
 
+.rainviewer-heading {
+    width: 100%;
+    padding: 16px 18px 12px;
+    text-align: left;
+}
+
+.rainviewer-heading h3 {
+    margin: 0 0 4px;
+}
+
+.rainviewer-heading p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary, rgba(255,255,255,0.6));
+}
+
 .rainviewer-map {
     width: 100%;
     height: 320px;
