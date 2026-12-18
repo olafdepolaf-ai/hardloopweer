@@ -1,3 +1,20 @@
+# Actief thema van Hardloopweer
+
+Het thema `beter` is standaard actief via `FEATURE_THEME` in `script.js`. De basis staat in `style.css`, de lichte en donkere weergave in `themes/beter-theme.css`. De app volgt de kleurvoorkeur van het apparaat. Voor het oorspronkelijke thema kun je de instelling lokaal op `default` zetten.
+
+## Indeling en bediening
+
+- Vanaf 900 px staan logo en zoekveld naast elkaar. Het actuele weer en de regengrafiek gebruiken de volle breedte van het raster.
+- Bij een binnenbreedte van de weerkaart tot en met 720 px staan de vier meetwaarden in twee rijen. De temperatuur en gevoelstemperatuur blijven naast de plaatsnaam staan.
+- Tik op een meetwaarde of gebruik de uitklapknop met het toetsenbord. Eén paneel tegelijk kan openstaan. Met een horizontale veeg wissel je tussen de panelen.
+- De blauwe lijn geeft het huidige tijdvak in de lokale tijd van de gekozen plaats aan. De tekst bij de markering komt uit `i18n.js`.
+
+## Oorspronkelijk ontwerpvoorstel
+
+Onderstaande tekst is bewaard als ontwerphistorie. De opt-in, kleurverlopen en voorbeeldcode beschrijven de eerste opzet.
+
+---
+
 # Beter Theme: modern, funky en smaakvol
 
 ## Doel

@@ -845,7 +845,10 @@ function toggleMetricPanel(key) {
     const hero = document.getElementById('weather-hero');
     const collapseAll = () => {
         document.querySelectorAll('.metric-panel').forEach(p => p.classList.remove('expanded'));
-        document.querySelectorAll('.metric-expand-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.metric-expand-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-expanded', 'false');
+        });
         document.querySelectorAll('.metric-item[data-metric], .hero-left[data-metric]').forEach(el => el.classList.remove('metric-active'));
         hero?.classList.remove('hero-expanded');
     };
@@ -860,16 +863,19 @@ function toggleMetricPanel(key) {
     activeMetric = key;
 
     document.getElementById(panelId)?.classList.add('expanded');
-    document.querySelectorAll(`.metric-expand-btn[data-metric="${key}"]`).forEach(b => b.classList.add('active'));
+    document.querySelectorAll(`.metric-expand-btn[data-metric="${key}"]`).forEach(b => {
+        b.classList.add('active');
+        b.setAttribute('aria-expanded', 'true');
+    });
     document.querySelectorAll(`.metric-item[data-metric="${key}"], .hero-left[data-metric="${key}"]`).forEach(el => el.classList.add('metric-active'));
     hero?.classList.add('hero-expanded');
 
-    // Wait for CSS transition (350ms) before re-rendering charts
-    setTimeout(() => {
-        if (key === 'temp' && state._lastHourly) renderChart(state._lastHourly, state._lastMinutely15);
+    requestAnimationFrame(() => {
+        if (activeMetric !== key) return;
+        if (key === 'temp' && state._lastHourly) renderChart(state._lastHourly, state._lastMinutely15, { updateRain: false });
         if (key === 'uv' && state._lastHourly) renderUVChart(state._lastHourly, state._lastDaily);
         if (key === 'wind') renderWindPanel();
-    }, 360);
+    });
 }
 
 function buildBftGauge(bft) {
@@ -971,6 +977,7 @@ function renderWindSpeedChart(hourly) {
 
     state.windChart = new ApexCharts(el, {
         series,
+        annotations: { xaxis: [{ x: labels[0], borderColor: cssVar('--accent'), strokeDashArray: 0, borderWidth: 2 }] },
         chart: { type: 'bar', height: 220, background: 'transparent', toolbar: { show: false }, animations: { enabled: false }, fontFamily: 'inherit' },
         theme: { mode: dark ? 'dark' : 'light' },
         dataLabels: { enabled: false },
@@ -979,8 +986,8 @@ function renderWindSpeedChart(hourly) {
         plotOptions: { bar: { borderRadius: 2, columnWidth: '60%' } },
         fill: { opacity: [0.85, 1] },
         markers: { size: [0, 4], discrete: gustMarkers },
-        xaxis: { type: 'category', tickAmount: 6, labels: { style: { fontSize: '10px', colors: theme.labelColor } }, axisBorder: { show: false }, axisTicks: { show: false } },
-        yaxis: { min: 0, max: yMax, tickAmount: 4, labels: { style: { fontSize: '10px', colors: theme.labelColor }, formatter: v => Number.isInteger(v) ? `${v} Bft` : '' } },
+        xaxis: { type: 'category', tickAmount: 6, labels: { style: { fontSize: '11px', colors: theme.tickColor } }, axisBorder: { show: false }, axisTicks: { show: false } },
+        yaxis: { min: 0, max: yMax, tickAmount: 4, labels: { style: { fontSize: '11px', colors: theme.tickColor }, formatter: v => Number.isInteger(v) ? `${v} Bft` : '' } },
         grid: { borderColor: theme.gridColor, strokeDashArray: 3 },
         legend: { show: false },
         tooltip: { y: { formatter: v => `${v} Bft` } },
@@ -1723,6 +1730,25 @@ async function fetchWeatherReport() {
     }
 }
 
+// Mark the forecast interval containing the local time, including around midnight.
+function currentInterval(times, minutes) {
+    const now = locationHour() * 60 + locationMinute();
+    return times.findIndex(time => {
+        const [h, m] = time.split(' ').pop().split(':').map(Number);
+        return (now - h * 60 - m + 1440) % 1440 < minutes;
+    });
+}
+
+function forecastMarker(labels, times, minutes) {
+    const index = currentInterval(times, minutes);
+    if (index < 0) return {};
+    const label = t('chart_now');
+    labels[index] = label;
+    return {
+        xaxis: [{ x: label, borderColor: cssVar('--accent'), strokeDashArray: 0, borderWidth: 2 }]
+    };
+}
+
 function renderRainChartBuienradar(parsed) {
     if (!state.rainChart) return;
     const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1768,17 +1794,18 @@ function renderRainChartBuienradar(parsed) {
             height: '100%'
         },
         theme: apexTheme,
+        annotations: forecastMarker(labels, times, 5),
         series: [{ name: 'mm/u', data }],
         xaxis: {
             categories: labels,
-            labels: { rotate: 0, style: { fontSize: '11px' }, hideOverlappingLabels: false },
+            labels: { rotate: 0, style: { fontSize: '11px', colors: cssVar('--chart-tick') }, hideOverlappingLabels: true },
             axisTicks: { show: false },
             tooltip: { enabled: false }
         },
         yaxis: {
             min: 0, max: yMax,
             tickAmount: 3,
-            labels: { formatter: v => v.toFixed(1), style: { fontSize: '11px' } }
+            labels: { formatter: v => v.toFixed(1), style: { fontSize: '11px', colors: cssVar('--chart-tick') } }
         },
         title: {
             text: t('legend_rain'),
@@ -1871,7 +1898,7 @@ function renderDewpointStatus(dewpoints) {
     textEl.textContent = status.text;
 }
 
-function renderChart(hourly, minutely15) {
+function renderChart(hourly, minutely15, { updateRain = true } = {}) {
     const nowISO = locationISO().substring(0, 14) + '00';
     const labels = [], temps = [], rain = [], dewpoints = [], timestamps = [];
 
@@ -1934,7 +1961,7 @@ function renderChart(hourly, minutely15) {
     const apexTheme = { mode: dark ? 'dark' : 'light' };
     const apexXaxis = {
         categories: labels,
-        labels: { rotate: 0, style: { fontSize: '11px' }, hideOverlappingLabels: false },
+        labels: { rotate: 0, style: { fontSize: '11px', colors: cssVar('--chart-tick') }, hideOverlappingLabels: true },
         axisTicks: { show: false },
         tooltip: { enabled: false }
     };
@@ -1951,10 +1978,11 @@ function renderChart(hourly, minutely15) {
         state.tempChart = new ApexCharts(tempEl, {
             chart: { ...apexBase, type: 'area', height: '100%' },
             theme: apexTheme,
+            annotations: forecastMarker(labels, timestamps, minutely15?.time?.length ? 30 : 60),
             series: [{ name: '°C', data: temps }],
             xaxis: { ...apexXaxis },
             yaxis: {
-                labels: { formatter: v => Math.round(v), style: { fontSize: '11px' } },
+                labels: { formatter: v => Math.round(v), style: { fontSize: '11px', colors: cssVar('--chart-tick') } },
                 tickAmount: 4
             },
             title: {
@@ -1978,10 +2006,10 @@ function renderChart(hourly, minutely15) {
         state.tempChart.render();
     }
 
-    // Regengrafiek
-    if (state.rainChart) { state.rainChart.destroy(); state.rainChart = null; }
+    // Keep the local Buienradar forecast when opening temperature details.
+    if (updateRain && state.rainChart) { state.rainChart.destroy(); state.rainChart = null; }
     const rainEl = document.getElementById('rain-chart');
-    if (rainEl) {
+    if (updateRain && rainEl) {
         const hasRain = rain.some(v => v > 0);
         const rainPreview = document.getElementById('rain-preview');
         if (rainPreview) {
@@ -1991,11 +2019,12 @@ function renderChart(hourly, minutely15) {
         state.rainChart = new ApexCharts(rainEl, {
             chart: { ...apexBase, type: 'bar', height: '100%' },
             theme: apexTheme,
+            annotations: forecastMarker(labels, timestamps, minutely15?.time?.length ? 30 : 60),
             series: [{ name: 'mm', data: rain }],
             xaxis: { ...apexXaxis },
             yaxis: {
-                min: 0, max: 3, tickAmount: 3,
-                labels: { formatter: v => v, style: { fontSize: '11px' } }
+                min: 0, max: Math.max(0.3, Math.ceil(Math.max(...rain) * 10 / 3) * 0.3), tickAmount: 3,
+                labels: { formatter: v => Number(v.toFixed(1)), style: { fontSize: '11px', colors: cssVar('--chart-tick') } }
             },
             title: {
                 text: t('legend_rain'),
@@ -2023,10 +2052,11 @@ function renderChart(hourly, minutely15) {
         state.dewpointChart = new ApexCharts(dewpointEl, {
             chart: { ...apexBase, type: 'area', height: '100%' },
             theme: apexTheme,
+            annotations: forecastMarker(labels, timestamps, minutely15?.time?.length ? 30 : 60),
             series: [{ name: '°C', data: dewpoints }],
             xaxis: { ...apexXaxis },
             yaxis: {
-                labels: { formatter: v => Math.round(v) + '°', style: { fontSize: '11px' } },
+                labels: { formatter: v => Math.round(v) + '°', style: { fontSize: '11px', colors: cssVar('--chart-tick') } },
                 tickAmount: 4
             },
             title: {
@@ -2547,7 +2577,22 @@ function drawUVChart(canvas, labels, predicted, measured) {
                 }
             }
         },
-        plugins: [canvasBgPlugin, uvAreaFillPlugin, crosshairPlugin]
+        plugins: [canvasBgPlugin, uvAreaFillPlugin, crosshairPlugin, {
+            id: 'currentTime',
+            afterDatasetsDraw({ctx, chartArea, scales}) {
+                const index = currentInterval(labels, 15);
+                if (index < 0) return;
+                const x = scales.x.getPixelForValue(index);
+                ctx.save();
+                ctx.strokeStyle = cssVar('--accent');
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x, chartArea.top);
+                ctx.lineTo(x, chartArea.bottom);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }]
     });
 }
 

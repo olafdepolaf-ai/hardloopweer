@@ -6,6 +6,8 @@
 
 A simple web app for runners who want to quickly check whether the weather is good for a run.
 
+Select dew point to see the temperature and dew point charts. Wind, UV and air quality each open their own detail panel. The blue line marks the current time interval when it falls within the chart.
+
 ### Why I built it
 
 I’m a runner. Before a long run, especially while training for a marathon, I used to check the forecast, UV and rain on several sites. Hardloopweer puts it all in one place. I started with the Netherlands and later added other locations.
@@ -14,11 +16,11 @@ I’m a runner. Before a long run, especially while training for a marathon, I u
 
 At a glance you get:
 
-- Current temperature, feels-like, wind, humidity and dew point
-- Go/no-go advice based on dew point, feels-like temperature, UV index and wind force
+- Temperature, feels-like temperature, wind, dew point and air quality
+- Running advice and warnings based on local conditions
 - Clothing recommendations tailored to the conditions
 - UV index with a day chart and real-time RIVM measurements (Netherlands)
-- Temperature and precipitation (15-minute resolution) for the next 48 hours
+- Temperature and dew point for the next 12 hours, plus a rain chart when precipitation is expected
 - Rain radar via Buienradar in the Netherlands and RainViewer elsewhere (recent radar history, not a forecast)
 - Official weather warnings via MeteoAlarm (Europe) and NWS (US)
 - City search with autocomplete, or use your current location
@@ -36,7 +38,7 @@ Plain HTML/CSS/JS — no build tool, no framework.
 | Weather warnings US | [NWS](https://www.weather.gov/documentation/services-web-api) |
 | Rain radar | [Buienradar](https://www.buienradar.nl) |
 | International rain radar | [RainViewer](https://www.rainviewer.com/api.html) |
-| Charts | [Chart.js](https://www.chartjs.org) |
+| Charts | [ApexCharts](https://apexcharts.com) for temperature, dew point, wind and rain, [Chart.js](https://www.chartjs.org) for UV |
 | Weather icons | [Meteocons](https://github.com/basmilius/weather-icons) |
 
 ## Live
@@ -52,6 +54,8 @@ MIT — see [LICENSE](LICENSE).
 Hardloopweer laat in één oogopslag zien of het prettig weer is om te gaan hardlopen. Je ziet onder meer temperatuur, gevoelstemperatuur, wind, dauwpunt, luchtkwaliteit, UV en regen, met kledingadvies en actuele waarschuwingen waar beschikbaar. De kaart toont Buienradar in Nederland en recente RainViewer-radarbeelden elders. Die beelden tonen het verleden, geen neerslagvoorspelling.
 
 [Open de app in het Nederlands](https://hardloopweer.olaflemmers.nl/?lang=nl) · [Bekijk de Engelse versie](https://hardloopweer.olaflemmers.nl/?lang=en)
+
+Tik op **Dauwpunt** voor de temperatuur en het dauwpunt in de komende 12 uur. Wind, UV en luchtkwaliteit hebben elk een eigen detailvenster. De blauwe lijn markeert het huidige tijdvak als dat binnen de grafiek valt. De regengrafiek verschijnt alleen als er neerslag wordt verwacht.
 
 ### Waarom ik dit maakte
 

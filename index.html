@@ -8,7 +8,7 @@
     <title>Hardloopweer - Is het een goede dag om te rennen?</title>
     <meta name="description" content="Check snel of het hardloopweer is in jouw stad. Temperatuur, regen, wind en kledingadvies in één oogopslag.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0047AB">
+    <meta name="theme-color" content="#f3f5f8">
     <link rel="canonical" href="https://hardloopweer.olaflemmers.nl/">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
@@ -53,7 +53,7 @@
             </div>
             <div id="search-wrapper" class="search-wrapper">
                 <div id="search-container" class="search-container">
-                    <input type="text" id="city-search" data-i18n-placeholder="search_placeholder" placeholder="Stad zoeken..." autocomplete="off">
+                    <input type="text" id="city-search" data-i18n-placeholder="search_placeholder" placeholder="Zoek een plaats" autocomplete="off">
                 </div>
                 <ul id="search-suggestions" class="search-suggestions hidden"></ul>
             </div>
@@ -88,9 +88,8 @@
                             <div class="weather-metrics">
                                 <div class="metric-item expandable" data-metric="temp">
                                     <div class="metric-label-row">
-                                        <i data-lucide="droplets" class="metric-icon"></i>
-                                        <span class="label" data-i18n="label_dew">Dauw</span>
-                                        <button class="metric-expand-btn" data-metric="temp" data-i18n-aria-label="metric_temp_details" aria-label="Temperatuurdetails">
+                                        <span class="label" data-i18n="label_dew">Dauwpunt</span>
+                                        <button class="metric-expand-btn" data-metric="temp" aria-expanded="false" aria-controls="metric-panel-temp" data-i18n-aria-label="metric_temp_details" aria-label="Temperatuurdetails">
                                             <i data-lucide="chevron-down"></i>
                                         </button>
                                     </div>
@@ -101,9 +100,8 @@
                                 </div>
                                 <div class="metric-item expandable" data-metric="wind">
                                     <div class="metric-label-row">
-                                        <i data-lucide="wind" class="metric-icon"></i>
                                         <span class="label" data-i18n="label_wind">Wind</span>
-                                        <button class="metric-expand-btn" data-metric="wind" data-i18n-aria-label="metric_wind_details" aria-label="Winddetails">
+                                        <button class="metric-expand-btn" data-metric="wind" aria-expanded="false" aria-controls="metric-panel-wind" data-i18n-aria-label="metric_wind_details" aria-label="Winddetails">
                                             <i data-lucide="chevron-down"></i>
                                         </button>
                                     </div>
@@ -115,9 +113,8 @@
                                 </div>
                                 <div class="metric-item expandable" data-metric="uv">
                                     <div class="metric-label-row">
-                                        <i data-lucide="sun" class="metric-icon"></i>
                                         <span class="label">UV</span>
-                                        <button class="metric-expand-btn" data-metric="uv" data-i18n-aria-label="metric_uv_details" aria-label="UV-details">
+                                        <button class="metric-expand-btn" data-metric="uv" aria-expanded="false" aria-controls="metric-panel-uv" data-i18n-aria-label="metric_uv_details" aria-label="UV-details">
                                             <i data-lucide="chevron-down"></i>
                                         </button>
                                     </div>
@@ -128,9 +125,8 @@
                                 </div>
                                 <div class="metric-item aqi-metric-wrapper expandable" data-metric="aqi">
                                     <div class="metric-label-row">
-                                        <i data-lucide="leaf" class="metric-icon"></i>
                                         <span class="label" data-i18n="label_air">Lucht</span>
-                                        <button id="aqi-expand-btn" class="metric-expand-btn hidden" data-metric="aqi" data-i18n-aria-label="metric_air_details" aria-label="Luchtkwaliteitdetails">
+                                        <button id="aqi-expand-btn" class="metric-expand-btn hidden" data-metric="aqi" aria-expanded="false" aria-controls="metric-panel-aqi" data-i18n-aria-label="metric_air_details" aria-label="Luchtkwaliteitdetails">
                                             <i data-lucide="chevron-down"></i>
                                         </button>
                                     </div>
@@ -214,7 +210,7 @@
 
             <section id="running-recommendation" class="card">
                 <div id="weather-warnings" class="warnings hidden"></div>
-                <h3 data-i18n="clothing_title">Wat trekken we aan?</h3>
+                <h3 data-i18n="clothing_title">Kledingadvies</h3>
                 <div id="clothing-tip" class="tip-content">
                     <p id="loading-text" data-i18n="loading">Weer ophalen voor advies...</p>
                 </div>
